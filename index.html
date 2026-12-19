@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunch at 2</title>
+<meta name="claude:search" content="An animated invitation page for a lunch party at 2 PM. A plate that doubles as a clock spins its hands to two o'clock while steam rises, guests can drag the hands and watch them spring back, and a little map card drops a pin on the lunch spot with a link to directions. Soft generated background music starts on the first tap, with a play and pause button. Minimalist saffron and tomato design, like a modern e-vite or RSVP card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2b31d,#16120a);--ink:light-dark(#1c160c,#f7ecd2);--plate:light-dark(#fffaf0,#221b10);--soft:light-dark(#1c160c99,#f7ecd2a0);--acc:light-dark(#d8341f,#ff6a4d);--hand:light-dark(#1c160c,#f2b31d);--line:light-dark(#1c160c26,#f7ecd22a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.rise{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+main{min-height:100%;display:grid;place-items:center;padding:40px 20px 56px}
+.wrap{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:15px;font-weight:500;color:var(--soft);margin:0 0 clamp(26px,5vw,40px);animation-delay:.1s}
+.table{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);width:100%;margin:6px 0 10px;perspective:900px}
+.cut{width:clamp(18px,5vw,30px);height:auto;color:var(--ink);opacity:0;animation:slideL 1s .6s cubic-bezier(.2,.7,.2,1) forwards}
+.cut.r{animation-name:slideR}
+@keyframes slideL{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.plateBox{position:relative;width:min(64vw,340px);aspect-ratio:1;cursor:pointer;transform-style:preserve-3d;will-change:transform}
+.plateBox:hover .rim{stroke:var(--acc)}
+#plate{width:100%;height:100%;display:block;overflow:visible;animation:pop 1.1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-25deg)}to{opacity:1;transform:none}}
+.shadow{fill:#00000018}
+.rim{fill:var(--plate);stroke:var(--ink);stroke-width:1.6;transition:stroke .3s}
+.well{fill:none;stroke:var(--line);stroke-width:1.2}
+.tick{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.tick.two{stroke:var(--acc);stroke-width:3;opacity:1}
+.hand{stroke:var(--hand);stroke-linecap:round;transform-origin:100px 100px}
+#hr{stroke-width:5;transform:rotate(60deg);animation:hr 2.4s .4s cubic-bezier(.16,1,.3,1) both}
+#mn{stroke-width:3;transform:rotate(0deg);animation:mn 2.4s .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes hr{from{transform:rotate(-300deg)}to{transform:rotate(60deg)}}
+@keyframes mn{from{transform:rotate(-1440deg)}to{transform:rotate(0deg)}}
+.plateBox{touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+.plateBox.drag{cursor:grabbing}
+.plateBox.drag #mn{stroke:var(--acc)}
+.hint{min-height:24px;margin:0 0 4px;font-size:14px;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums;animation-delay:1.7s;transition:color .2s}
+.hint.hot{color:var(--acc)}
+.hint b{font-weight:600;color:var(--ink)}
+.hub{fill:var(--acc)}
+.steam{position:absolute;left:50%;top:-11%;width:24%;transform:translateX(-50%);overflow:visible;pointer-events:none}
+.steam path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;opacity:0;stroke-dasharray:60;stroke-dashoffset:60;animation:steam 3.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes steam{0%{opacity:0;stroke-dashoffset:60;transform:translateY(10px)}30%{opacity:.45}70%{opacity:.25}100%{opacity:0;stroke-dashoffset:-60;transform:translateY(-14px)}}
+h1{font:400 clamp(44px,9vw,76px)/1.02 "Instrument Serif",Georgia,serif;margin:8px 0 10px;letter-spacing:-.01em;animation-delay:1s}
+h1 em{font-style:italic}
+.sub{max-width:34ch;margin:0 0 26px;font-size:17px;color:var(--soft);animation-delay:1.2s}
+</style>
+<main>
+  <div class="wrap">
+    <p class="kicker rise">You're invited</p>
+
+    <div class="table">
+      <svg class="cut" viewBox="0 0 30 120" aria-hidden="true"><path d="M5 4v28c0 6 4 10 10 10s10-4 10-10V4M15 4v26M15 42v72" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+
+      <div class="plateBox" id="plateBox" role="button" tabindex="0" aria-label="A plate shaped like a clock showing 2 o'clock. Drag the hands or press to spin.">
+        <svg class="steam" viewBox="0 0 60 50" aria-hidden="true">
+          <path d="M14 48c-6-8 6-14 0-22s6-14 0-22"/>
+          <path d="M30 48c-6-8 6-14 0-22s6-14 0-22"/>
+          <path d="M46 48c-6-8 6-14 0-22s6-14 0-22"/>
+        </svg>
+        <svg id="plate" viewBox="0 0 200 200" aria-hidden="true">
+          <ellipse class="shadow" cx="104" cy="108" rx="94" ry="94"/>
+          <circle class="rim" cx="100" cy="100" r="94"/>
+          <circle class="well" cx="100" cy="100" r="70"/>
+          <g id="ticks"></g>
+          <line class="hand" id="hr" x1="100" y1="100" x2="100" y2="62"/>
+          <line class="hand" id="mn" x1="100" y1="100" x2="100" y2="44"/>
+          <circle class="hub" cx="100" cy="100" r="5"/>
+        </svg>
+      </div>
+
+      <svg class="cut r" viewBox="0 0 30 120" aria-hidden="true"><path d="M10 114V58c-5-2-7-8-7-18C3 22 10 8 22 4v54h-12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </div>
+
+    <p class="hint rise" id="hint" aria-live="polite">Drag the hands, or tap the plate</p>
+    <h1 class="rise">Lunch at <em>two.</em></h1>
+    <p class="sub rise">Good food, good company and a long, lazy table. Come hungry.</p>
+
+<style>
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 28px;padding:0;list-style:none;animation-delay:1.35s}
+.facts li{padding:8px 16px;border:1.5px solid var(--ink);border-radius:999px;font-size:15px;font-weight:500}
+.facts li.hot{background:var(--ink);color:var(--bg)}
+.facts li[hidden]{display:none}
+.count{display:flex;gap:18px;justify-content:center;margin:-10px 0 26px;font-variant-numeric:tabular-nums;animation-delay:1.45s}
+.count[hidden]{display:none}
+.count div{display:flex;flex-direction:column;align-items:center}
+.count b{font:400 34px/1 "Instrument Serif",Georgia,serif}
+.count span{font-size:13px;color:var(--soft)}
+.count b.bump{animation:bump .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes bump{from{transform:translateY(-8px);opacity:.2}to{transform:none;opacity:1}}
+</style>
+    <ul class="facts rise">
+      <li class="hot">2:00 PM</li>
+      <li>Mon, 21 Dec</li>
+    </ul>
+    <div class="count rise" id="count" hidden aria-live="off">
+      <div><b id="cD">0</b><span>days</span></div>
+      <div><b id="cH">0</b><span>hours</span></div>
+      <div><b id="cM">0</b><span>minutes</span></div>
+      <div><b id="cS">0</b><span>seconds</span></div>
+    </div>
+
+<style>
+.where{width:100%;max-width:460px;animation-delay:1.55s}
+.map{position:relative;display:block;aspect-ratio:2/1.15;border-radius:24px;overflow:hidden;background:var(--plate);border:1.5px solid var(--ink);color:inherit;text-decoration:none;isolation:isolate}
+.map .bg{position:absolute;inset:-8%;width:116%;height:116%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.road{fill:none;stroke:var(--line);stroke-linecap:round}
+.road.main{stroke:light-dark(#1c160c33,#f7ecd238);stroke-width:9}
+.road.side{stroke-width:4}
+.water{fill:light-dark(#f2b31d40,#f2b31d22)}
+.block{fill:light-dark(#1c160c0d,#f7ecd20d)}
+.pin{position:absolute;left:50%;top:50%;width:44px;height:58px;margin:-58px 0 0 -22px;transform:translateY(-120px);opacity:0;z-index:2;filter:drop-shadow(0 6px 6px #0003)}
+.in .pin{animation:drop .9s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes drop{0%{opacity:0;transform:translateY(-120px)}60%{opacity:1}100%{opacity:1;transform:none}}
+.pulse{position:absolute;left:50%;top:50%;width:18px;height:8px;margin:-4px 0 0 -9px;border-radius:50%;background:var(--acc);opacity:0;z-index:1}
+.in .pulse{animation:pulse 2.2s .9s ease-out infinite}
+.in .pulse.b{animation-delay:2s}
+@keyframes pulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
+.tip{position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;white-space:nowrap;opacity:0;transition:.3s;z-index:3}
+.map:hover .tip,.map:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;text-align:start}
+.meta p{margin:0;font-size:15px;color:var(--soft)}
+.meta p b{display:block;color:var(--ink);font-weight:600}
+.btns{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,filter .2s}
+.btn.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.btn:active{transform:scale(.96)}
+@media (hover:none){.tip{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:520px){
+  main{padding:28px 16px 40px;place-items:start center}
+  .table{gap:8px;margin:0 0 6px}
+  .plateBox{width:min(68vw,300px)}
+  .cut{width:16px}
+  h1{font-size:clamp(40px,12vw,56px);margin-top:4px}
+  .sub{font-size:16px;margin-bottom:20px}
+  .facts{margin-bottom:22px}
+  .count{gap:0;width:100%;justify-content:space-between;max-width:320px}
+  .count div{flex:1}
+  .count b{font-size:30px}
+  .map{aspect-ratio:1.45;border-radius:20px}
+  .meta{flex-direction:column;align-items:stretch;text-align:center}
+  .btns{width:100%}
+  .btn{flex:1;justify-content:center}
+}
+@media (max-height:700px) and (min-width:521px){.plateBox{width:min(40vh,300px)}}
+</style>
+    <div class="where rise" id="where">
+      <a class="map" id="map" href="https://maps.app.goo.gl/k975Y5hCrptN77QB6" target="_blank" rel="noopener" aria-label="Open the lunch location in Google Maps">
+        <svg class="bg" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="water" d="M-20 190 C60 170 120 215 210 200 S340 165 420 185 V260 H-20Z"/>
+          <rect class="block" x="40" y="30" width="80" height="50" rx="8"/>
+          <rect class="block" x="250" y="40" width="96" height="60" rx="8"/>
+          <rect class="block" x="70" y="118" width="70" height="42" rx="8"/>
+          <rect class="block" x="262" y="128" width="64" height="34" rx="8"/>
+          <path class="road main" d="M-20 105 C80 100 140 120 200 115 S320 95 420 110"/>
+          <path class="road main" d="M205 -20 C195 60 215 140 200 250"/>
+          <path class="road side" d="M30 -10 L150 110 M300 -10 C290 50 320 90 360 120 M120 230 C140 180 170 150 200 140 M240 160 L340 230"/>
+        </svg>
+        <span class="pulse"></span><span class="pulse b"></span>
+        <svg class="pin" viewBox="0 0 44 58" aria-hidden="true"><path d="M22 2C11 2 3 10.5 3 21c0 14 19 34 19 34s19-20 19-34C41 10.5 33 2 22 2z" fill="var(--acc)"/><circle cx="22" cy="21" r="7" fill="#fff"/></svg>
+        <span class="tip">Tap to open in Google Maps</span>
+      </a>
+      <div class="meta">
+        <p><b>Here's where we're eating</b>22.0510° N, 88.0652° E</p>
+        <div class="btns">
+          <a class="btn" href="https://maps.app.goo.gl/k975Y5hCrptN77QB6" target="_blank" rel="noopener">Open map</a>
+          <a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.051020,88.065245" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+.music{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:10;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--plate);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s}
+.music:hover{transform:scale(1.06)}
+.music:active{transform:scale(.94)}
+.music::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:ring 2s 2.5s ease-out infinite}
+.music.on::after,.music.used::after{animation:none}
+@keyframes ring{0%{opacity:.7;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+.eq i{width:3px;height:4px;border-radius:2px;background:var(--ink);transition:height .3s}
+.music.on .eq i{background:var(--acc);animation:eq 1.1s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-delay:.25s}.music.on .eq i:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+</style>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Play background music"><span class="eq"><i></i><i></i><i></i></span></button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // clock ticks
+  $('ticks').innerHTML = Array.from({length:12}, (_, i) => {
+    const a = i * Math.PI / 6, r1 = i % 3 ? 82 : 78, r2 = 88;
+    const x = r => (100 + Math.sin(a) * r).toFixed(1), y = r => (100 - Math.cos(a) * r).toFixed(1);
+    return `<line class="tick${i === 2 ? ' two' : ''}" x1="${x(r1)}" y1="${y(r1)}" x2="${x(r2)}" y2="${y(r2)}"/>`;
+  }).join('');
+
+  const start = new Date('2026-12-21T14:00:00+05:30');
+  const tick = () => {
+    const ms = start - Date.now();
+    if (ms <= 0) { $('count').hidden = true; return; }
+    $('count').hidden = false;
+    const s = Math.floor(ms / 1000);
+    [['cD', Math.floor(s / 86400)], ['cH', Math.floor(s % 86400 / 3600)], ['cM', Math.floor(s % 3600 / 60)], ['cS', s % 60]].forEach(([id, v]) => {
+      const el = $(id), t = String(v);
+      if (el.textContent !== t) { el.textContent = t; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    });
+  };
+  tick(); const timer = setInterval(tick, 1000);
+
+  // plate: tilt toward a mouse
+  const box = $('plateBox'), hint = $('hint'), hr = $('hr'), mn = $('mn');
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = box.getBoundingClientRect();
+    tx = ((e.clientY - (r.top + r.height / 2)) / innerHeight) * -14;
+    ty = ((e.clientX - (r.left + r.width / 2)) / innerWidth) * 14;
+  });
+  const loop = () => {
+    cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+    box.style.transform = `rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
+    requestAnimationFrame(loop);
+  };
+  if (!reduce) loop();
+
+  // hands: minutes after 12:00, 120 = 2:00
+  let mins = 120, live = false, anim = null;
+  const render = () => {
+    mn.style.transform = `rotate(${mins * 6}deg)`;
+    hr.style.transform = `rotate(${mins * .5}deg)`;
+  };
+  const takeOver = () => { if (live) return; live = true; hr.style.animation = mn.style.animation = 'none'; render(); };
+  mn.addEventListener('animationend', takeOver);
+  setTimeout(takeOver, 3200);
+  const fmt = m => {
+    const t = ((Math.round(m) % 720) + 720) % 720, h = Math.floor(t / 60) % 12 || 12, mm = t % 60;
+    return `${h}:${String(mm).padStart(2, '0')}`;
+  };
+  const say = (html, hot) => { hint.innerHTML = html; hint.classList.toggle('hot', !!hot); };
+  const ease = t => 1 - Math.pow(1 - t, 4);
+  function tween(to, ms, done){
+    cancelAnimationFrame(anim);
+    if (reduce) { mins = to; render(); done && done(); return; }
+    const from = mins, t0 = performance.now();
+    const step = now => {
+      const k = Math.min((now - t0) / ms, 1);
+      mins = from + (to - from) * ease(k); render();
+      if (k < 1) anim = requestAnimationFrame(step); else { mins = to; done && done(); }
+    };
+    anim = requestAnimationFrame(step);
+  }
+  const centre = () => { const r = box.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const buzz = n => { try { navigator.vibrate && navigator.vibrate(n) } catch(e){} };
+
+  let down = null;
+  box.addEventListener('pointerdown', e => {
+    takeOver(); cancelAnimationFrame(anim);
+    const [x, y] = centre();
+    down = { a: Math.atan2(e.clientY - y, e.clientX - x), moved: 0 };
+    try { box.setPointerCapture(e.pointerId) } catch(err){}
+  });
+  box.addEventListener('pointermove', e => {
+    if (!down) return;
+    const [x, y] = centre();
+    const a = Math.atan2(e.clientY - y, e.clientX - x);
+    let d = a - down.a; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+    down.a = a; down.moved += Math.abs(d);
+    if (down.moved > .12) {
+      box.classList.add('drag');
+      mins += d * 180 / Math.PI / 6 * 4; render();
+      const off = ((Math.round(mins - 120) % 720) + 720) % 720;
+      if (off < 3 || off > 717) say(`<b>${fmt(mins)}</b> · that’s lunch time`, true);
+      else say(`<b>${fmt(mins)}</b> · keep going…`);
+    }
+  });
+  const release = () => {
+    if (!down) return;
+    const dragged = down.moved > .12; down = null; box.classList.remove('drag');
+    const [x, y] = centre();
+    if (!dragged) {
+      say('Lunch o’clock, every time');
+      tween(mins + 720, 1400, () => { mins = 120; render(); });
+      burst(x, y, 40); buzz(15);
+      return;
+    }
+    const off = ((Math.round(mins - 120) % 720) + 720) % 720, onTime = off < 3 || off > 717;
+    const target = 120 + 720 * Math.round((mins - 120) / 720);
+    tween(target, 900, () => {
+      mins = 120; render();
+      if (onTime) { burst(x, y, 80); buzz([20, 40, 20]); say('Right on time. See you at <b>2:00</b>', true); }
+      else { burst(x, y, 24); buzz(10); say('Nice try, it’s still <b>2:00</b>'); }
+    });
+  };
+  box.addEventListener('pointerup', release);
+  box.addEventListener('pointercancel', release);
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); takeOver(); const [x, y] = centre(); tween(mins + 720, 1400, () => { mins = 120; render(); }); burst(x, y, 40); }
+  });
+
+  // a tap on empty space pops a little confetti
+  addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button,.plateBox,input')) return;
+    burst(e.clientX, e.clientY, 14);
+  });
+
+  // confetti
+  const cv = $('fx'), ctx = cv.getContext('2d');
+  let parts = [], running = false;
+  const size = () => { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener('resize', size);
+  const colors = () => { const s = getComputedStyle(document.documentElement); return [s.getPropertyValue('--acc'), s.getPropertyValue('--ink'), '#ffffff', '#f2b31d']; };
+  function burst(x, y, n){
+    if (reduce) return;
+    const c = colors();
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 7;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, r: 3 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, c: c[i % c.length], life: 1, round: Math.random() > .5 });
+    }
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  }
+  function draw(){
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life > 0);
+    for (const p of parts) {
+      p.vy += .22; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .009;
+      ctx.save(); ctx.globalAlpha = Math.max(p.life, 0); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 7); ctx.fill(); } else ctx.fillRect(-p.r, -p.r / 3, p.r * 2, p.r * .7);
+      ctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(draw); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  // map: drop the pin when it scrolls into view, drift toward pointer
+  const where = $('where'), map = $('map'), mapSvg = map.querySelector('.bg');
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { setTimeout(() => where.classList.add('in'), 1500); seen.disconnect(); }
+  }), { threshold: .4 });
+  seen.observe(where);
+  map.addEventListener('pointermove', e => {
+    if (reduce) return;
+    const r = map.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    mapSvg.style.transform = `translate(${(x * -14).toFixed(1)}px, ${(y * -10).toFixed(1)}px) scale(1.04)`;
+  });
+  map.addEventListener('pointerleave', () => mapSvg.style.transform = '');
+  map.addEventListener('click', () => { const r = map.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2 - 30, 30); });
+}
+</script>
+
+<script>
+{
+  // Soft background music, generated live in the browser: warm pads, a low bass
+  // and a slow music-box melody over C – Am – F – G, through a gentle reverb.
+  const btn = document.getElementById('music');
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+  const chords = [[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,62]];
+  const tune = [[72,76,79,83,84],[69,72,76,79,81],[69,72,77,79,81],[71,74,79,81,83]];
+  const STEP = .42, PER = 16; // eighth notes, 16 per chord
+  let ac, bus, master, timer = null, next = 0, step = 0, idx = 2, on = false;
+
+  function init(){
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = 0;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+    const rev = ac.createConvolver(), len = ac.sampleRate * 3.6, buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    rev.buffer = buf;
+    const wet = ac.createGain(); wet.gain.value = .6;
+    const dry = ac.createGain(); dry.gain.value = .55;
+    bus = ac.createGain();
+    bus.connect(dry).connect(lp); bus.connect(rev).connect(wet).connect(lp);
+    lp.connect(master).connect(ac.destination);
+  }
+  function voice(f, type, t, a, hold, r, peak, detune){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = f; if (detune) o.detune.value = detune;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + a);
+    g.gain.setValueAtTime(peak, t + a + hold);
+    g.gain.linearRampToValueAtTime(0, t + a + hold + r);
+    o.connect(g).connect(bus); o.start(t); o.stop(t + a + hold + r + .05);
+  }
+  function pluck(n, t, v){
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
+    o.type = 'sine'; o.frequency.value = hz(n); o2.type = 'sine'; o2.frequency.value = hz(n) * 2; g2.gain.value = .25;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + 2.4);
+    o.connect(g); o2.connect(g2).connect(g); g.connect(bus);
+    o.start(t); o2.start(t); o.stop(t + 2.5); o2.stop(t + 2.5);
+  }
+  function play(t){
+    const ci = Math.floor(step / PER) % chords.length, s = step % PER, ch = chords[ci];
+    if (s === 0) {
+      const dur = STEP * PER;
+      ch.forEach((n, i) => {
+        voice(hz(n), 'sine', t, 1.8, dur - 2.2, 2.6, .028, 0);
+        voice(hz(n), 'triangle', t, 2.2, dur - 2.6, 2.6, .012, i % 2 ? 7 : -7);
+      });
+      voice(hz(ch[0] - 12), 'sine', t, .6, dur - 1.6, 2, .07, 0);
+    }
+    const strong = s % 4 === 0, chance = strong ? .75 : s % 2 ? .18 : .4;
+    if (Math.random() < chance) {
+      idx = Math.max(0, Math.min(4, idx + [-1, 0, 1, 1, -1, 2, -2][Math.floor(Math.random() * 7)]));
+      pluck(tune[ci][idx], t + (Math.random() - .5) * .02, strong ? .06 : .04);
+    }
+    if (s === 8 && Math.random() < .5) pluck(ch[1] + 12, t + STEP / 2, .025);
+  }
+  function loop(){
+    while (next < ac.currentTime + .35) { play(next); next += STEP; step++; }
+  }
+  function start(){
+    if (!ac) init();
+    ac.resume && ac.resume();
+    next = ac.currentTime + .12;
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+    master.gain.linearRampToValueAtTime(.9, ac.currentTime + 3);
+    clearInterval(timer); timer = setInterval(loop, 90); loop();
+    on = true; sync();
+  }
+  function stop(){
+    if (!ac) return;
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+    master.gain.linearRampToValueAtTime(0, ac.currentTime + .8);
+    clearInterval(timer); timer = null;
+    on = false; sync();
+  }
+  function sync(){
+    btn.classList.toggle('on', on); btn.classList.add('used');
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
+  }
+  btn.addEventListener('click', () => { try { on ? stop() : start(); } catch(e){} });
+
+  // browsers only allow sound after a tap, so the music starts with the first one
+  const first = e => {
+    removeEventListener('pointerdown', first, true); removeEventListener('keydown', first, true);
+    if (e.target.closest && e.target.closest('#music')) return;
+    try { start(); } catch(err){}
+  };
+  addEventListener('pointerdown', first, true);
+  addEventListener('keydown', first, true);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!ac || !on) return;
+    if (document.hidden) { clearInterval(timer); ac.suspend(); }
+    else { ac.resume(); next = ac.currentTime + .12; timer = setInterval(loop, 90); }
+  });
+}
+</script>
+
+</body>
+</html>
