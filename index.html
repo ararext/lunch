@@ -107,7 +107,7 @@ h1 em{font-style:italic}
 </style>
     <ul class="facts rise">
       <li class="hot">2:00 PM</li>
-      <li>Mon, 21 Dec</li>
+      <li>Sun, 20 Dec</li>
     </ul>
     <div class="count rise" id="count" hidden aria-live="off">
       <div><b id="cD">0</b><span>days</span></div>
@@ -217,7 +217,7 @@ h1 em{font-style:italic}
     return `<line class="tick${i === 2 ? ' two' : ''}" x1="${x(r1)}" y1="${y(r1)}" x2="${x(r2)}" y2="${y(r2)}"/>`;
   }).join('');
 
-  const start = new Date('2026-12-21T14:00:00+05:30');
+  const start = new Date('2026-12-20T14:00:00+05:30');
   const tick = () => {
     const ms = start - Date.now();
     if (ms <= 0) { $('count').hidden = true; return; }
